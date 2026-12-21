@@ -1,0 +1,201 @@
+
+:root {
+    --navy: #172554;
+    --blue: #3157d5;
+    --pale: #eef3ff;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background: #f6f8fc;
+    color: #172033;
+    font-family: Inter, system-ui, Arial, sans-serif;
+}
+
+/* Navbar */
+
+.nav-custom {
+    background: linear-gradient(100deg, #172554, #3157d5);
+}
+
+/* Hero */
+
+.hero {
+    background: linear-gradient(120deg, #e4ebff, #f6f8ff);
+    border: 1px solid #dbe4ff;
+    border-radius: 16px;
+}
+
+.hero h1 {
+    color: #172554;
+}
+
+/* Buttons */
+
+.btn-primary {
+    background: #3157d5;
+    border-color: #3157d5;
+}
+
+.btn-primary:hover {
+    background: #2445b5;
+    border-color: #2445b5;
+}
+
+/* Cards */
+
+.card,
+.auth-card,
+.form-card,
+.stat-card {
+    border: 1px solid #e5eaf3;
+    border-radius: 16px;
+    box-shadow: 0 8px 28px rgba(27,45,90,.05);
+    background: white;
+}
+
+.card {
+    overflow: hidden;
+}
+
+.auth-card,
+.form-card {
+    max-width: 650px;
+    margin: 30px auto;
+    padding: 30px;
+}
+
+.auth-card {
+    max-width: 440px;
+}
+
+.stat-card {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.stat-card span {
+    color: #64748b;
+}
+
+.stat-card strong {
+    font-size: 2rem;
+    color: #172554;
+}
+
+/* Footer */
+
+footer {
+    font-size: .9rem;
+}
+
+a {
+    color: #3157d5;
+}
+
+/* Edit Episode Page */
+
+.edit-page {
+    max-width: 850px;
+    margin: 20px auto;
+}
+
+.edit-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.edit-header h1 {
+    color: #172554;
+    font-size: 32px;
+    font-weight: 750;
+}
+
+.edit-header p {
+    color: #64748b;
+    font-size: 15px;
+}
+
+.edit-card {
+    background: #ffffff;
+    padding: 35px;
+    border-radius: 18px;
+    border: 1px solid #e5eaf3;
+    box-shadow: 0 10px 35px rgba(27,45,90,.08);
+}
+
+.edit-card .form-label {
+    color: #172554;
+    font-weight: 600;
+    margin-bottom: 9px;
+}
+
+.edit-card .form-control {
+    padding: 12px 14px;
+    border: 1px solid #d7deea;
+    border-radius: 9px;
+    background: #f9fbff;
+}
+
+.edit-card .form-control:focus {
+    border-color: #3157d5;
+    box-shadow: 0 0 0 3px rgba(49,87,213,.12);
+}
+
+.current-audio {
+    padding: 14px;
+    background: #eef3ff;
+    border-radius: 10px;
+    color: #3157d5;
+    overflow-wrap: anywhere;
+}
+
+.edit-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.edit-actions .btn {
+    padding: 11px 22px;
+    border-radius: 9px;
+    font-weight: 600;
+}
+
+/* Dashboard Table */
+
+.table {
+    background: white;
+    border-radius: 12px;
+}
+
+.table thead th {
+    color: #172554;
+    background: #eef3ff;
+}
+
+.table td,
+.table th {
+    padding: 14px;
+}
+
+/* Mobile Responsive */
+
+@media (max-width: 576px) {
+    .edit-card {
+        padding: 20px;
+    }
+
+    .edit-actions {
+        flex-direction: column;
+    }
+
+    .edit-header h1 {
+        font-size: 26px;
+    }
+}

@@ -1,0 +1,132 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h1 class="h2">Creator Dashboard</h1>
+        <p class="text-secondary mb-0">Welcome, {{ user.name }}</p>
+    </div>
+
+    <div class="d-flex gap-2">
+        <a class="btn btn-outline-primary" href="/podcasts/new">+ New Podcast</a>
+        <a class="btn btn-primary" href="/episodes/new">+ New Episode</a>
+    </div>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-4">
+        <div class="stat-card">
+            <span>Podcasts</span>
+            <strong>{{ podcasts|length }}</strong>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="stat-card">
+            <span>Total listens</span>
+            <strong>{{ total_listens }}</strong>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="stat-card">
+            <span>Downloads</span>
+            <strong>{{ total_downloads }}</strong>
+        </div>
+    </div>
+</div>
+
+<h2 class="h4">Your Podcasts</h2>
+
+<div class="row g-3 mb-4">
+    {% for p in podcasts %}
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-body">
+                <h3 class="h5">{{ p.title }}</h3>
+                <p class="text-secondary">{{ p.description }}</p>
+                <a href="/rss/{{ p.id }}">RSS Feed XML ↗</a>
+            </div>
+        </div>
+    </div>
+    {% else %}
+    <p class="text-secondary">No podcast created. Click New Podcast.</p>
+    {% endfor %}
+</div>
+
+<h2 class="h4">Episode Management</h2>
+
+<div class="table-responsive">
+    <table class="table align-middle">
+        <thead>
+            <tr>
+                <th>Episode</th>
+                <th>Podcast</th>
+                <th>Status</th>
+                <th>Listens</th>
+                <th>Downloads</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for e in episodes %}
+            <tr>
+                <td>{{ e.title }}</td>
+                <td>{{ e.podcast.title }}</td>
+
+                <td>
+                    {% if e.is_published %}
+                    <span class="badge text-bg-success">Published</span>
+                    {% else %}
+                    <span class="badge text-bg-warning">Draft</span>
+                    {% endif %}
+                </td>
+
+                <td>{{ e.listens }}</td>
+                <td>{{ e.downloads }}</td>
+
+                <td>
+                    <div class="d-flex gap-1 flex-wrap">
+
+                        <a class="btn btn-sm btn-outline-primary"
+                           href="/episodes/{{ e.id }}/edit">
+                            Edit
+                        </a>
+
+                        {% if not e.is_published %}
+                        <form method="post"
+                              action="/episodes/{{ e.id }}/publish">
+                            <button class="btn btn-sm btn-outline-success">
+                                Publish
+                            </button>
+                        </form>
+                        {% endif %}
+
+                        <form method="post"
+                              action="/episodes/{{ e.id }}/delete"
+                              onsubmit="return confirm('Delete this episode?')">
+
+                            <button class="btn btn-sm btn-outline-danger">
+                                Delete
+                            </button>
+                        </form>
+
+                    </div>
+                </td>
+            </tr>
+
+            {% else %}
+            <tr>
+                <td colspan="6" class="text-secondary">
+                    No episodes created yet.
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock %}

@@ -1,0 +1,93 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="edit-page">
+
+    <div class="edit-header">
+        <h1>🎙 Edit Episode</h1>
+        <p>Update your podcast episode details and audio.</p>
+    </div>
+
+    <div class="edit-card">
+
+        <form action="/episodes/{{ episode.id }}/edit"
+              method="POST"
+              enctype="multipart/form-data">
+
+            <div class="mb-4">
+                <label for="title" class="form-label">
+                    Episode Title
+                </label>
+
+                <input
+                    type="text"
+                    class="form-control"
+                    id="title"
+                    name="title"
+                    value="{{ episode.title }}"
+                    placeholder="Enter episode title"
+                    required>
+            </div>
+
+            <div class="mb-4">
+                <label for="description" class="form-label">
+                    Description
+                </label>
+
+                <textarea
+                    class="form-control"
+                    id="description"
+                    name="description"
+                    rows="5"
+                    placeholder="Enter episode description">{{ episode.description or '' }}</textarea>
+            </div>
+
+            <div class="mb-4">
+                <label class="form-label">
+                    Current Audio
+                </label>
+
+                <div class="current-audio">
+                    🎵 {{ episode.audio_file }}
+                </div>
+            </div>
+
+            <div class="mb-4">
+                <label for="audio_file" class="form-label">
+                    Replace Audio (Optional)
+                </label>
+
+                <input
+                    type="file"
+                    class="form-control"
+                    id="audio_file"
+                    name="audio_file"
+                    accept=".mp3,.wav,.m4a,.ogg">
+
+                <small class="text-secondary">
+                    Supported formats: MP3, WAV, M4A, OGG
+                </small>
+            </div>
+
+            <div class="edit-actions">
+
+                <button type="submit" class="btn btn-primary">
+                    Update Episode
+                </button>
+
+                <a href="/dashboard"
+                   class="btn btn-outline-secondary">
+                    Cancel
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}
