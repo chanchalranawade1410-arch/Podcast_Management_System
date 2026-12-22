@@ -1,75 +1,134 @@
-# Podcast Management System
+# 🎙 PodWave – Podcast Management System
 
-A Python Full Stack Podcast Management System built with FastAPI, SQLAlchemy, MySQL, Jinja2, Bootstrap 5 and RSS/XML.
+A Full Stack Podcast Management Web Application developed using **Python, FastAPI, MySQL and Bootstrap 5**.
 
-## Main features
-- User registration, login and logout
-- Creator dashboard
-- Create podcasts and assign categories
-- Upload audio episodes (MP3, WAV, M4A, OGG; max 50 MB)
-- Save episodes as drafts or publish them
-- Public episode listening and audio downloads
-- RSS feed for each podcast
-- Listen and download counters
-- Episode comments and 1–5 star ratings
+PodWave allows users to create podcasts, upload audio episodes, publish content, listen to episodes, download audio and interact through comments and ratings.
 
-## Requirements
-- Python 3.10+
-- MySQL 8+
-- VS Code (recommended)
+## 🚀 Features
 
-## Setup on Windows
+- User Registration, Login and Logout
+- Secure Password Hashing
+- Creator Dashboard
+- Create and Manage Multiple Podcasts
+- Podcast Categories
+- Upload Audio Episodes (MP3, WAV, M4A, OGG)
+- Edit and Delete Episodes
+- Publish Episodes or Save as Draft
+- Online Audio Streaming
+- Download Podcast Episodes
+- RSS Feed Generation (XML)
+- Listen and Download Analytics
+- Episode Comments
+- 1–5 Star Ratings
 
-1. Create a MySQL database by running `database.sql` in MySQL Workbench or MySQL command line.
-2. Open this folder in VS Code.
-3. Create and activate a virtual environment:
+## 🛠 Technologies Used
 
-```powershell
-python -m venv venv
-.\venv\Scripts\Activate.ps1
-```
+| Technology | Purpose |
+|---|---|
+| Python | Backend Programming |
+| FastAPI | Web Framework |
+| MySQL | Database |
+| SQLAlchemy | ORM |
+| Jinja2 | Template Engine |
+| HTML5 | Page Structure |
+| CSS3 | Styling |
+| Bootstrap 5 | Responsive UI |
+| RSS/XML | Podcast Feed |
 
-4. Install packages:
-
-```powershell
-python -m pip install -r requirements.txt
-```
-
-5. Copy `.env.example` to `.env` and replace `YOUR_MYSQL_PASSWORD` with your own local MySQL password. Do not upload `.env` to GitHub.
-
-6. Start the application:
-
-```powershell
-python -m uvicorn app.main:app --reload
-```
-
-7. Open `http://127.0.0.1:8000` in Chrome.
-
-## RSS feed
-After creating a podcast, its RSS feed appears in the dashboard. The URL format is `/rss/1` (replace 1 with the podcast ID).
-
-## Project structure
+## 📁 Project Structure
 
 ```text
 Podcast_Management_System/
+│
 ├── app/
 │   ├── __init__.py
 │   ├── database.py
 │   ├── main.py
 │   ├── models.py
 │   └── security.py
-├── static/css/style.css
+│
 ├── templates/
+├── static/
+│   └── css/
+│       └── style.css
+│
 ├── uploads/
-├── .env.example
-├── .gitignore
 ├── database.sql
-└── requirements.txt
+├── requirements.txt
+├── README.md
+├── .gitignore
+└── .env.example
 ```
 
-## Important notes
-- This is a student project starter implementation. Test locally before deployment.
-- Audio files are stored in the local `uploads/` directory. For production hosting, use object storage.
-- Before public deployment, set a strong `SECRET_KEY`, configure a hosted MySQL database, enable HTTPS, and add CSRF protection and stronger moderation/validation.
-- Add your own screenshots and demo video before internship submission.
-- Internship task page: https://www.freeinternships.in/blog/
+## ⚙️ Installation and Setup
+
+### 1. Clone Repository
+
+```bash
+git clone https://github.com/chanchalranawade1410-arch/Podcast_Management_System.git
+cd Podcast_Management_System
+```
+
+### 2. Create Virtual Environment
+
+```bash
+python -m venv venv
+```
+
+### 3. Install Dependencies
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+### 4. Database Setup
+
+- Open MySQL Workbench.
+- Run the `database.sql` file.
+- Create the `.env` file using `.env.example`.
+- Configure your own MySQL username, password and database connection.
+- Set a secure SECRET_KEY.
+
+### 5. Run Application
+
+```bash
+python -m uvicorn app.main:app --reload
+```
+
+### 6. Open in Browser
+
+```text
+http://127.0.0.1:8000
+```
+
+## 📡 RSS Feed
+
+Each podcast provides an RSS feed in XML format.
+
+Example:
+
+```text
+http://127.0.0.1:8000/rss/1
+```
+
+Replace `1` with the actual podcast ID.
+
+## 📸 Screenshots
+
+Project screenshots are available in the `screenshots/` folder.
+
+## 👩‍💻 Developer
+
+**Project Name:** PodWave – Podcast Management System
+
+**Developer:** Chanchal Ranawade
+
+**Internship Domain:** Python Full Stack Development
+
+## 🔗 GitHub Repository
+
+https://github.com/chanchalranawade1410-arch/Podcast_Management_System
+
+---
+
+**Note:** This project was developed as part of a Python Full Stack Internship task. Local development and testing have been performed. Production deployment and hosting configuration are separate steps.
